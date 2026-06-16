@@ -1,0 +1,271 @@
+/* --- Variáveis --- */
+
+:root {
+  --bg: #0b0f17;
+  --surface: #121a27;
+  --surface-muted: #182233;
+  --border: #243044;
+  --border-strong: #334155;
+  --text: #e8eef7;
+  --text-muted: #8b9cb3;
+  --accent: #22d3ee;
+  --accent-hover: #06b6d4;
+  --accent-soft: rgba(34, 211, 238, 0.12);
+  --success: #4ade80;
+  --danger: #f87171;
+  --glow: rgba(34, 211, 238, 0.35);
+}
+
+/* --- Base --- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(34, 211, 238, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at bottom right, rgba(99, 102, 241, 0.12) 0%, transparent 38%),
+    var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* --- Layout da página --- */
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.header h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.75rem, 4vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.page-actions {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+/* --- Cards --- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+/* --- Formulários --- */
+
+label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  font-size: 1rem;
+  background: var(--surface-muted);
+  color: var(--text);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="text"]::placeholder {
+  color: #64748b;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--glow);
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.row input {
+  flex: 1;
+}
+
+button {
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1rem;
+  background: linear-gradient(135deg, #0891b2 0%, #2563eb 100%);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-strong);
+}
+
+button.secondary:hover {
+  background: var(--surface-muted);
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+button#reset-btn {
+  min-width: 200px;
+}
+
+.hint {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* --- Cadastro de palavras --- */
+
+.word-list {
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
+  color: var(--text);
+}
+
+.word-list li::marker {
+  color: var(--accent);
+}
+
+.meta {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.meta span {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* --- Teste de token container --- */
+
+.status-panel {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+}
+
+.status-panel span {
+  font-family: "Cascadia Code", "Consolas", monospace;
+  font-weight: 600;
+}
+
+.result.accepted {
+  color: var(--success);
+  font-weight: 700;
+}
+
+.result.rejected {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+/* --- Grafo (Mermaid) --- */
+
+/* card que envolve a seção do grafo */
+.graph-card {
+  margin-top: 1rem;
+}
+
+/* área onde o SVG é inserido (container)*/
+.graph-view {
+  overflow-x: auto;
+  padding: 1.25rem;
+  min-height: 140px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: inset 0 0 40px rgba(34, 211, 238, 0.03); /* brilho interno da área */
+}
+
+
+.graph-view svg {
+  max-width: none;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.08)); /* sombra/brilho atrás do diagrama inteiro */
+}
+
+/* remove o fundo atrás das letras nas setas */
+.graph-view svg .edgeLabel rect,
+.graph-view svg .labelBkg {
+  fill: transparent !important;
+  opacity: 0 !important;
+  stroke: none !important;
+}
+
+.graph-view svg .edgeLabel span,
+.graph-view svg .edgeLabel p {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+.graph-view svg foreignObject:has(.edgeLabel) {
+  background: transparent !important;
+}
+
+/* mensagem quando não tem palavras ou o grafo falhou */
+.graph-empty {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+/* --- Responsivoidade --- */
+
+@media (max-width: 600px) {
+  button#reset-btn {
+    width: 100%;
+  }
+}
